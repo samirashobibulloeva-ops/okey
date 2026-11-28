@@ -140,23 +140,40 @@ body.dragrack .center::after{opacity:1}
 .stats{margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:14px;color:var(--mute)}
 .stats b{display:block;color:var(--ink);margin-bottom:2px}
 @media(max-width:600px){.wrap{padding-left:max(4px,var(--sl));padding-right:max(4px,var(--sr));padding-top:max(8px,var(--st))}.board{padding:4px!important;border-radius:20px!important}.rack{padding:8px 2px 2px!important;margin-top:4px!important;border-radius:14px}.table{border-radius:16px}.hint{padding:0 6px}.sc{font-size:12px;padding:5px 7px;gap:5px}.sc b{font-size:15px}.sc .dot{display:none}.brand{font-size:20px;gap:6px}.brand img{width:36px;height:36px}.top{gap:6px}.top .tb{min-width:42px;padding:0 10px}.top #newBtn span{display:none}.board{padding:8px;border-radius:26px}.table{padding:10px;gap:6px;min-height:0}.s2{flex-direction:column;gap:4px}.seat{padding:6px}.av{width:44px;height:44px}.center{gap:16px;padding:10px 14px}.me{font-size:13px;padding:6px 12px}}
-@media(orientation:landscape) and (max-height:560px){
-:root{--tw:min(calc((100vw - var(--sl) - var(--sr) - 230px)/17.25),calc((100dvh - var(--st) - var(--sb) - 110px)/7.3),44px)}
-.wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"board top" "board .";gap:8px 10px;padding:calc(var(--st) + 6px) calc(var(--sr) + 8px) calc(var(--sb) + 6px) calc(var(--sl) + 8px);height:100vh;height:100dvh;overflow:hidden}
-.top{grid-area:top;margin:0;gap:5px}.brand{display:none}
-.top .tb{flex:1;min-width:0;min-height:38px;padding:0}.top #newBtn span{display:none}
-.scores{grid-template-columns:1fr 1fr;gap:4px}.sc{padding:3px 7px;font-size:12px;gap:4px}.sc b{font-size:14px}.sc .dot{display:none}
-.board{grid-area:board;padding:6px;border-radius:22px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
-.table{flex:1;min-height:0;padding:6px 8px;gap:4px;border-radius:16px}
-.rack{margin-top:6px;padding:6px 6px 2px;grid-template-columns:repeat(15,calc(var(--tw)*1.15));grid-auto-rows:calc(var(--th) + 16px)}
-.slot{padding-bottom:10px}
-.acts{grid-area:acts;grid-template-columns:1fr 1fr;align-content:end;margin:0;gap:6px}
-.acts button{min-height:40px;font-size:14px;padding:0 6px}#discBtn,#finBtn{grid-column:span 2}
-.hint{display:none}
-.seat{flex-direction:row;padding:3px 8px;gap:6px}.av{width:32px;height:32px}.fan{width:40px;height:18px}.fan i{width:10px;height:14px;margin-left:-5px}.seat .nm{font-size:11px}.cnt{font-size:11px;padding:1px 6px}
 
-.center{padding:6px 14px;gap:16px}.cap{gap:0}.cap span{display:none}
-.me{font-size:12px;padding:4px 12px}
+.psc,.meplate,.menuBtn{display:none}
+.mlist{display:grid;gap:8px;margin-top:10px}.mlist button{width:100%}
+@media(orientation:landscape) and (max-height:560px){
+:root{--tw:min(calc((100vw - var(--sl) - var(--sr) - 150px)/17.25),calc((46dvh - 44px)/2.8),52px)}
+body{overflow:hidden;background:linear-gradient(180deg,transparent 64%,rgba(255,255,255,.08) 64%,rgba(255,255,255,.14)),radial-gradient(ellipse 110% 90% at 50% 35%,var(--t1),var(--t2) 55%,var(--t3))}
+.wrap{display:block!important;height:auto!important;padding:0!important}
+.top,.hint{display:none!important}
+.board{position:static!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.table{position:fixed!important;top:var(--st);right:var(--sr);bottom:var(--sb);left:var(--sl);display:block!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important}
+.seat{position:absolute;flex-direction:row!important;align-items:center;gap:7px!important;padding:5px 6px 5px 5px!important;border-radius:14px!important;background:rgba(255,255,255,.78)!important;box-shadow:0 2px 0 rgba(120,80,85,.25),0 6px 14px rgba(90,50,55,.18)!important;font-size:14px}
+.seat>div:not(.av){display:contents}.seat .fan,.seat .cnt{display:none}
+.seat .nm{font-size:15px!important;font-weight:800;padding:0 2px}
+.seat .av{width:30px!important;height:30px!important}
+.psc,.meplate b{display:grid;place-items:center;min-width:30px;height:26px;padding:0 7px;border-radius:9px;background:rgba(74,50,54,.86);color:#fff;font:800 15px/1 "Baloo 2",sans-serif}
+.seat.on{box-shadow:0 0 0 3px #ff9dbb,0 0 18px rgba(255,140,175,.7)!important;background:#fff!important}
+.s2{top:6px;left:50%;transform:translateX(-50%)}
+.s3{left:4px;top:42%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
+.s1{right:4px;top:42%;writing-mode:vertical-rl;transform:translateY(-50%)}
+.s3 .av,.s1 .av{transform:rotate(90deg)}
+.s3 .psc,.s1 .psc{writing-mode:horizontal-tb;transform:rotate(90deg);min-width:26px;height:30px}
+.pile{position:absolute}
+.p2{left:9%;top:22%;transform:translateY(-50%)}.p1{right:9%;top:22%;transform:translateY(-50%)}
+.p3{left:9%;top:50%;transform:translateY(-50%)}.p0{right:9%;top:50%;transform:translateY(-50%)}
+.center{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);padding:6px 14px!important;gap:16px!important;background:rgba(255,255,255,.22)}
+.cap{gap:0!important}.cap span{display:none}
+.me{position:absolute;left:50%;top:calc(31% + var(--th)*.75 + 12px);transform:translateX(-50%);font-size:12px!important;padding:5px 14px!important;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.toast{top:46px}
+.rack{position:fixed!important;left:50%;bottom:var(--sb);transform:translateX(-50%);margin:0!important;z-index:3;padding:10px 8px 2px!important;border-radius:20px 20px 0 0!important;grid-template-columns:repeat(15,calc(var(--tw)*1.15))!important;grid-auto-rows:calc(var(--th) + 16px)!important}
+.slot{padding-bottom:10px!important}
+.meplate{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + (var(--th) + 16px)*2 + 6px);z-index:4;align-items:center;gap:6px;padding:4px 5px 4px 12px;border-radius:12px;background:rgba(255,255,255,.85);box-shadow:0 2px 0 rgba(120,80,85,.25);font-weight:800;font-size:14px}
+.meplate.on{box-shadow:0 0 0 3px #ff9dbb,0 0 18px rgba(255,140,175,.7)}
+.menuBtn{display:grid;place-items:center;position:fixed;top:calc(var(--st) + 8px);right:calc(var(--sr) + 8px);z-index:5;width:46px;height:46px;min-height:0;padding:0;border-radius:14px;background:linear-gradient(#f3a3ba,#dc6e91);color:#fff;box-shadow:0 3px 0 #b8516f,0 6px 14px rgba(150,50,80,.3)}
+.menuBtn svg{width:24px;height:24px}
 }
 </style>
 </head>
@@ -174,6 +191,8 @@ body.dragrack .center::after{opacity:1}
   <div class="board">
   <main class="table" id="table">
     <div class="toast" id="toast"></div>
+    <div class="meplate" id="mePlate"></div>
+    <button class="menuBtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
     <div class="pile p2" id="pile2"></div>
     <div class="seat s2" id="seat2"></div>
     <div class="pile p1" id="pile1"></div>
@@ -210,15 +229,15 @@ const TC=()=>TILES[CFG.tiles]||TILES.pink;
 const AVC=['#2f7d6d','#8a4fb3','#c0573a','#3f6fb5'];
 const NAMES={ru:['Ты','Мехмет','Айше','Хасан'],tr:['Sen','Mehmet','Ayşe','Hasan'],en:['You','Mehmet','Ayşe','Hasan']};
 const T={
-en:{"newGame": "New game", "yourDraw": "Your turn: drag a tile from the deck or from the left onto your rack", "yourDiscard": "Discard one tile to the right or finish the game", "botTurn": "{0} is playing…", "notYourTurn": "It's not your turn", "drawFirst": "Draw a tile first", "selectTile": "Pick a tile (tap it)", "badHand": "Not all tiles are in valid sets — mistakes are highlighted", "canWin": "Your hand wins! Drag the last tile to the centre", "won": "{0} finished the game", "youWon": "You won the round!", "drawGame": "The deck ran out — it's a draw", "pen": "Other players lose {0} pts", "withOkey": "Finished by discarding the okey — points ×2", "pairs": "Finished with pairs (çift) — points ×2", "next": "Next round", "over": "Game over! Winner: {0}", "arrRuns": "Runs", "arrPairs": "Pairs", "disc": "Discard", "fin": "Finish", "deck": "deck", "ind": "indicator", "okey": "okey", "take": "take", "discZone": "your discard", "finZone": "drop here to finish", "dragHint": "Drag the tile onto your rack — wherever you like", "rotate": "Rotate", "rotateHint": "Turn your phone sideways (turn on auto-rotate)", "hint": "Drag tiles around your rack. An empty slot separates sets. To draw, drag a tile from the deck or from the left to any slot. To discard, drag a tile into your square on the right or double-tap it. To finish, drag your last tile to the centre of the table. Tap a pile to see every discarded tile.", "close": "Got it", "histTitle": "Discards: {0}", "histNote": "The latest discard is on the right.", "histEmpty": "Nothing discarded yet.", "round": "Round {0}", "settings": "Settings", "diff": "Bot difficulty", "easy": "Easy", "mid": "Medium", "hard": "Hard", "felt": "Table colour", "sky": "Blue", "beige": "Beige", "blush": "Pink", "cream": "Cream", "speed": "Bot speed", "slow": "Slow", "normal": "Normal", "fast": "Fast", "sound": "Sound", "on": "On", "off": "Off", "lang": "Language", "stats": "Stats", "statsTxt": "Rounds: {0}, won: {1} · Games: {2}, wins: {3}", "tip": "Tip", "tipTake": "Tip: drag the tile from the left", "tipDeck": "Tip: draw from the deck", "tipDisc": "Tip: discard the highlighted tile", "tipWin": "You can finish! Drag the highlighted tile to the centre", "took": "{0} took the discarded tile", "tiles": "Tile colour", "pink": "Pink", "blue": "Blue", "burgundy": "Burgundy", "rules": "<h2>Okey rules</h2><ul><li>106 tiles: 4 colours, numbers 1–13 twice each, plus 2 false jokers ★.</li><li>The indicator sits in the centre. The okey (joker) is the tile of the same colour one higher (after 13 comes 1). It replaces any tile. A false joker ★ plays as the okey tile’s value.</li><li>Your turn: take a tile from the deck or the one the player on your left discarded, then discard one tile to the right.</li><li>Sets: a run of one colour in a row (3+ tiles, 12‑13‑1 is fine, 13‑1‑2 is not) or a group of one number in different colours (3–4 tiles).</li><li>To finish, arrange 14 tiles in sets (or 7 pairs) and drop the 15th in the centre.</li><li>Everyone starts with 20 points. A win: others −2. Finishing with the okey or pairs: ×2. The game goes on until someone reaches 0.</li></ul>"},
-ru:{newGame:'Новая игра',yourDraw:'Твой ход: перетащи фишку из колоды или слева на подставку',yourDiscard:'Сбрось одну фишку вправо или закончи игру',botTurn:'{0} ходит…',notYourTurn:'Сейчас не твой ход',drawFirst:'Сначала возьми фишку',selectTile:'Выбери фишку (тапни по ней)',
+en:{"menu":"Menu","rulesT":"Rules","newGame": "New game", "yourDraw": "Your turn: drag a tile from the deck or from the left onto your rack", "yourDiscard": "Discard one tile to the right or finish the game", "botTurn": "{0} is playing…", "notYourTurn": "It's not your turn", "drawFirst": "Draw a tile first", "selectTile": "Pick a tile (tap it)", "badHand": "Not all tiles are in valid sets — mistakes are highlighted", "canWin": "Your hand wins! Drag the last tile to the centre", "won": "{0} finished the game", "youWon": "You won the round!", "drawGame": "The deck ran out — it's a draw", "pen": "Other players lose {0} pts", "withOkey": "Finished by discarding the okey — points ×2", "pairs": "Finished with pairs (çift) — points ×2", "next": "Next round", "over": "Game over! Winner: {0}", "arrRuns": "Runs", "arrPairs": "Pairs", "disc": "Discard", "fin": "Finish", "deck": "deck", "ind": "indicator", "okey": "okey", "take": "take", "discZone": "your discard", "finZone": "drop here to finish", "dragHint": "Drag the tile onto your rack — wherever you like", "rotate": "Rotate", "rotateHint": "Turn your phone sideways (turn on auto-rotate)", "hint": "Drag tiles around your rack. An empty slot separates sets. To draw, drag a tile from the deck or from the left to any slot. To discard, drag a tile into your square on the right or double-tap it. To finish, drag your last tile to the centre of the table. Tap a pile to see every discarded tile.", "close": "Got it", "histTitle": "Discards: {0}", "histNote": "The latest discard is on the right.", "histEmpty": "Nothing discarded yet.", "round": "Round {0}", "settings": "Settings", "diff": "Bot difficulty", "easy": "Easy", "mid": "Medium", "hard": "Hard", "felt": "Table colour", "sky": "Blue", "beige": "Beige", "blush": "Pink", "cream": "Cream", "speed": "Bot speed", "slow": "Slow", "normal": "Normal", "fast": "Fast", "sound": "Sound", "on": "On", "off": "Off", "lang": "Language", "stats": "Stats", "statsTxt": "Rounds: {0}, won: {1} · Games: {2}, wins: {3}", "tip": "Tip", "tipTake": "Tip: drag the tile from the left", "tipDeck": "Tip: draw from the deck", "tipDisc": "Tip: discard the highlighted tile", "tipWin": "You can finish! Drag the highlighted tile to the centre", "took": "{0} took the discarded tile", "tiles": "Tile colour", "pink": "Pink", "blue": "Blue", "burgundy": "Burgundy", "rules": "<h2>Okey rules</h2><ul><li>106 tiles: 4 colours, numbers 1–13 twice each, plus 2 false jokers ★.</li><li>The indicator sits in the centre. The okey (joker) is the tile of the same colour one higher (after 13 comes 1). It replaces any tile. A false joker ★ plays as the okey tile’s value.</li><li>Your turn: take a tile from the deck or the one the player on your left discarded, then discard one tile to the right.</li><li>Sets: a run of one colour in a row (3+ tiles, 12‑13‑1 is fine, 13‑1‑2 is not) or a group of one number in different colours (3–4 tiles).</li><li>To finish, arrange 14 tiles in sets (or 7 pairs) and drop the 15th in the centre.</li><li>Everyone starts with 20 points. A win: others −2. Finishing with the okey or pairs: ×2. The game goes on until someone reaches 0.</li></ul>"},
+ru:{menu:'Меню',rulesT:'Правила',newGame:'Новая игра',yourDraw:'Твой ход: перетащи фишку из колоды или слева на подставку',yourDiscard:'Сбрось одну фишку вправо или закончи игру',botTurn:'{0} ходит…',notYourTurn:'Сейчас не твой ход',drawFirst:'Сначала возьми фишку',selectTile:'Выбери фишку (тапни по ней)',
 badHand:'Не все фишки в правильных комбинациях — ошибки подсвечены',canWin:'Рука выигрышная! Перетащи последнюю фишку в центр',
 won:'{0} закончил(а) игру',youWon:'Победа! Раунд твой',drawGame:'Колода закончилась — ничья',pen:'Остальные игроки теряют {0} очк.',withOkey:'Закончено сбросом окея — очки ×2',pairs:'Закончено парами (çift) — очки ×2',
 next:'Следующий раунд',over:'Игра окончена! Победитель: {0}',arrRuns:'Серии',arrPairs:'Пары',disc:'Сбросить',fin:'Закончить',deck:'колода',ind:'показатель',okey:'окей',take:'взять',discZone:'твой сброс',
 finZone:'отпусти здесь, чтобы закончить',dragHint:'Перетащи фишку на подставку — куда хочешь',rotate:'Повернуть',rotateHint:'Поверни телефон горизонтально (включи автоповорот)',hint:'Перетаскивай фишки по подставке. Пустая клетка разделяет комбинации. Чтобы взять фишку, перетащи её из колоды или слева на нужное место. Сбросить — перетащи фишку в свой квадрат справа или тапни по ней дважды. Закончить — перетащи последнюю фишку в центр стола. Тап по кучке — все сброшенные фишки.',close:'Понятно',histTitle:'Сброс: {0}',histNote:'Последняя сброшенная фишка — справа.',histEmpty:'Пока ничего не сбросили.',round:'Раунд {0}',
 settings:'Настройки',diff:'Сложность ботов',easy:'Лёгкая',mid:'Средняя',hard:'Сложная',felt:'Цвет стола',sky:'Голубой',beige:'Бежевый',blush:'Розовый',cream:'Молочный',speed:'Скорость ботов',slow:'Медленно',normal:'Обычно',fast:'Быстро',sound:'Звук',on:'Вкл',off:'Выкл',lang:'Язык',stats:'Статистика',statsTxt:'Раундов: {0}, выиграно: {1} · Игр: {2}, побед: {3}',tip:'Совет',tipTake:'Совет: перетащи фишку слева',tipDeck:'Совет: тяни из колоды',tipDisc:'Совет: сбрось подсвеченную фишку',tipWin:'Ты можешь закончить! Перетащи подсвеченную фишку в центр стола',took:'{0} забрал(а) фишку из сброса',tiles:'Цвет фишек',pink:'Розовый',blue:'Голубой',burgundy:'Бургунди',
 rules:'<h2>Правила Окей</h2><ul><li>106 фишек: 4 цвета, числа 1–13 по две штуки, плюс 2 ложных джокера ★.</li><li>Показатель лежит в центре. Окей (джокер) — фишка того же цвета на 1 больше (после 13 идёт 1). Он заменяет любую фишку. Ложный джокер ★ играет как обычная фишка окея.</li><li>Ход: возьми фишку из колоды или ту, что сбросил игрок слева, затем сбрось одну фишку вправо.</li><li>Комбинации: ряд одного цвета подряд (от 3 фишек, 12‑13‑1 можно, 13‑1‑2 нельзя) или группа одного числа разных цветов (3–4 фишки).</li><li>Чтобы закончить, разложи 14 фишек в комбинации (или 7 пар) и сбрось 15‑ю в центр.</li><li>У всех по 20 очков. Победа: остальные −2. Океем или парами: ×2. Игра идёт, пока у кого‑то не станет 0.</li></ul>'},
-tr:{newGame:'Yeni oyun',yourDraw:'Sıra sende: ortadan ya da soldan taşı ıstakaya sürükle',yourDiscard:'Sağa bir taş at ya da oyunu bitir',botTurn:'{0} oynuyor…',notYourTurn:'Sıra sende değil',drawFirst:'Önce taş çek',selectTile:'Bir taş seç (dokun)',
+tr:{menu:'Menü',rulesT:'Kurallar',newGame:'Yeni oyun',yourDraw:'Sıra sende: ortadan ya da soldan taşı ıstakaya sürükle',yourDiscard:'Sağa bir taş at ya da oyunu bitir',botTurn:'{0} oynuyor…',notYourTurn:'Sıra sende değil',drawFirst:'Önce taş çek',selectTile:'Bir taş seç (dokun)',
 badHand:'Tüm taşlar geçerli perlerde değil — hatalar işaretlendi',canWin:'Elin bitiyor! «Seri diz»e bas, sonra tekrar «Bitir»',
 won:'{0} oyunu bitirdi',youWon:'Kazandın! El senin',drawGame:'Taşlar bitti — berabere',pen:'Diğer oyuncular {0} puan kaybeder',withOkey:'Okey atarak bitti — puan ×2',pairs:'Çiftten bitti — puan ×2',
 next:'Sonraki el',over:'Oyun bitti! Kazanan: {0}',arrRuns:'Seri diz',arrPairs:'Çift diz',disc:'At',fin:'Bitir',deck:'deste',ind:'gösterge',okey:'okey',take:'al',discZone:'senin atığın',
@@ -429,7 +448,8 @@ function setStatus(s){$('status').textContent=s;$('status').classList.toggle('mi
 function render(){
   $('scores').innerHTML=[0,1,2,3].map(p=>`<div class="sc ${S.turn===p&&!S.over?'on':''}"><span class="dot" style="background:${AVC[p]}"></span><span>${nm(p)}</span><b>${S.scores[p]}</b></div>`).join('');
   [1,2,3].forEach(p=>{$('seat'+p).className=`seat s${p} ${S.turn===p&&!S.over?'on':''}`;
-    const n=S.hands[p].length,f=Math.min(n,7);$('seat'+p).innerHTML=`<div class="av" style="background-image:var(--av${p})" role="img" aria-label="${nm(p)}"></div><div><div class="nm">${nm(p)}</div><div class="fan">${Array.from({length:f},(_,i)=>`<i style="--r:${(i-(f-1)/2)*11}deg"></i>`).join('')}</div><span class="cnt">${n}</span></div>`});
+    const n=S.hands[p].length,f=Math.min(n,7);$('seat'+p).innerHTML=`<div class="av" style="background-image:var(--av${p})" role="img" aria-label="${nm(p)}"></div><div><div class="nm">${nm(p)}</div><div class="fan">${Array.from({length:f},(_,i)=>`<i style="--r:${(i-(f-1)/2)*11}deg"></i>`).join('')}</div><span class="cnt">${n}</span></div><b class="psc">${S.scores[p]}</b>`});
+  $('mePlate').className='meplate'+(S.turn===0&&!S.over?' on':'');$('mePlate').innerHTML=`<span>${nm(0)}</span><b>${S.scores[0]}</b>`;
   const myDraw=!S.over&&S.turn===0&&hand(0).length<15,myDisc=!S.over&&S.turn===0&&hand(0).length>=15;
   for(let p=0;p<4;p++){const pile=S.piles[p],top=pile[pile.length-1],el=$('pile'+p);
     el.classList.toggle('act',(p===3&&myDraw&&!!top)||(p===0&&myDisc&&S.sel!=null));
@@ -500,6 +520,10 @@ function openSettings(){const seg=(k,opts)=>`<div class="seg" data-k="${k}">${op
     if(k==='lang')setLang(v);else CFG[k]=k==='sound'?v==='true':v;
     document.body.dataset.felt=CFG.felt;save();if(k==='tiles'){makeTextures();render()}if(k==='sound'&&CFG.sound)snd('tile');openSettings()})}
 $('setBtn').onclick=openSettings;
+$('menuBtn').onclick=()=>{showModal(`<h2>${t('menu')}</h2><div class="mlist">
+  <button class="b1" id="mNew">${t('newGame')}</button><button class="b1" id="mSet">${t('settings')}</button><button class="b1" id="mRules">${t('rulesT')}</button></div>
+  <div class="row"><button class="b2" id="mClose">${t('close')}</button></div>`);
+  $('mClose').onclick=closeM;$('mNew').onclick=()=>{hideModal();newGame()};$('mSet').onclick=openSettings;$('mRules').onclick=()=>$('rulesBtn').onclick()};
 document.body.dataset.felt=CFG.felt;
 $('ov').onclick=e=>{if(e.target.id==='ov'&&!S.over)hideModal()};
 function setLang(l){lang=l;save();texts();makeAvatars();render();
