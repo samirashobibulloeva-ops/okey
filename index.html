@@ -20,7 +20,7 @@
    PICTURE: the table + rack; studio greige backdrop with a soft floor line
    COLOUR/TYPE: greige backdrop #c8b6ac, dusty pink fur, rose accent #e07a98; Baloo 2 + Nunito Sans
    LAYOUT: portrait = stacked; phone landscape = board left, scores + actions right */
-:root{color-scheme:light dark;--bg:light-dark(#f7efec,#1c1315);--bg2:light-dark(#fffaf8,#281c1f);--line:light-dark(#eadbd5,#3d2a2f);--ink:light-dark(#3a2529,#f6ece8);--mute:light-dark(#86686c,#bba5a6);
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:light dark;--bg:light-dark(#f7efec,#1c1315);--bg2:light-dark(#fffaf8,#281c1f);--line:light-dark(#eadbd5,#3d2a2f);--ink:light-dark(#3a2529,#f6ece8);--mute:light-dark(#86686c,#bba5a6);
 --rose:#e07a98;--tink:#4a3236;--t1:#ddd0c8;--t2:#c8b6ac;--t3:#b19c91;
 --tw:clamp(21px,calc((min(100vw,820px) - 62px)/15 - 3px),48px);--th:calc(var(--tw)*1.4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -140,20 +140,21 @@ body.dragrack .center::after{opacity:1}
 .stats b{display:block;color:var(--ink);margin-bottom:2px}
 @media(max-width:600px){.acts{grid-template-columns:1fr 1fr}.sc{font-size:12px;padding:5px 7px;gap:5px}.sc b{font-size:15px}.sc .dot{display:none}.brand{font-size:20px;gap:6px}.brand img{width:36px;height:36px}.top{gap:6px}.top .tb{min-width:42px;padding:0 10px}.top #newBtn span{display:none}.board{padding:8px;border-radius:26px}.table{padding:10px;gap:6px;min-height:0}.s2{flex-direction:column;gap:4px}.seat{padding:6px}.av{width:44px;height:44px}.center{gap:16px;padding:10px 14px}.me{font-size:13px;padding:6px 12px}}
 @media(orientation:landscape) and (max-height:560px){
-:root{--tw:min(calc((100vw - 250px)/15 - 3px),calc((100dvh - 92px)/7.4),46px)}
-.wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"board top" "board acts";gap:8px 10px;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));height:100vh;height:100dvh}
+:root{--tw:min(calc((100vw - var(--sl) - var(--sr) - 230px)/17.25),calc((100dvh - var(--st) - var(--sb) - 110px)/7.3),44px)}
+.wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"board top" "board acts";gap:8px 10px;padding:calc(var(--st) + 6px) calc(var(--sr) + 8px) calc(var(--sb) + 6px) calc(var(--sl) + 8px);height:100vh;height:100dvh;overflow:hidden}
 .top{grid-area:top;margin:0;gap:5px}.brand{display:none}
 .top .tb{flex:1;min-width:0;min-height:38px;padding:0}.top #newBtn span{display:none}
 .scores{grid-template-columns:1fr 1fr;gap:4px}.sc{padding:3px 7px;font-size:12px;gap:4px}.sc b{font-size:14px}.sc .dot{display:none}
-.board{grid-area:board;padding:6px;border-radius:22px;display:flex;flex-direction:column;min-height:0}
+.board{grid-area:board;padding:6px;border-radius:22px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
 .table{flex:1;min-height:0;padding:6px 8px;gap:4px;border-radius:16px}
-.rack{margin-top:6px;padding:6px 4px 2px}
+.rack{margin-top:6px;padding:6px 6px 2px;grid-template-columns:repeat(15,calc(var(--tw)*1.15));grid-auto-rows:calc(var(--th) + 16px)}
+.slot{padding-bottom:10px}
 .acts{grid-area:acts;grid-template-columns:1fr 1fr;align-content:end;margin:0;gap:6px}
 .acts button{min-height:40px;font-size:14px;padding:0 6px}#discBtn,#finBtn{grid-column:span 2}
 .hint{display:none}
-.seat{flex-direction:row;padding:3px 8px;gap:6px}.av{width:34px;height:34px}.fan{width:42px;height:18px}.fan i{width:10px;height:14px;margin-left:-5px}.seat .nm{font-size:11px}.cnt{font-size:11px;padding:1px 6px}
-.pile{min-height:calc(var(--th)*1.12);width:calc(var(--tw)*1.45)}.pile span{display:none}
-.center{padding:6px 12px;gap:14px}.cap{gap:0}.cap span{display:none}
+.seat{flex-direction:row;padding:3px 8px;gap:6px}.av{width:32px;height:32px}.fan{width:40px;height:18px}.fan i{width:10px;height:14px;margin-left:-5px}.seat .nm{font-size:11px}.cnt{font-size:11px;padding:1px 6px}
+.pile{min-height:calc(var(--th)*1.15);width:calc(var(--tw)*1.5);border-width:1.5px}.pile span{display:none}
+.center{padding:6px 14px;gap:16px}.cap{gap:0}.cap span{display:none}
 .me{font-size:12px;padding:4px 12px}
 }
 </style>
