@@ -529,7 +529,7 @@ $('ov').onclick=e=>{if(e.target.id==='ov'&&!S.over)hideModal()};
 function setLang(l){lang=l;save();texts();makeAvatars();render();
   if(!S.over)setStatus(S.turn===0?(hand(0).length>=15?t('yourDiscard'):t('yourDraw')):t('botTurn',nm(S.turn)))}
 makeTextures();makeAvatars();texts();newGame();
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}})}}catch(_){}
 try{document.fonts&&document.fonts.load('800 74px "Baloo 2"').then(()=>makeAvatars())}catch(_){}
 }
 </script>
