@@ -271,8 +271,8 @@ body.v2 .pile.act{animation:glowp 2.6s ease-in-out infinite}
 body.v2 .pile.drop,body.v2 .center.drop{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px #f6a9c3,0 0 24px rgba(255,160,195,.9)!important;background:rgba(255,255,255,.35)!important}
 body.v2 .deck::before,body.v2 .deck::after{background-image:var(--back2)!important}
 body.v2 .deck{color:#fff!important;text-shadow:0 1px 2px rgba(150,50,90,.7)!important}
-body.v2 .tile b{text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8)}
-body.v2 .tile i{background:var(--c)!important;box-shadow:0 0 0 2px rgba(255,255,255,.7)!important}
+body.v2 .tile b{text-shadow:none}
+body.v2 .tile i{background:var(--c)!important;box-shadow:none!important}
 body.v2 .tile.sel::before{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #f28db1)!important}
 body.v2 .rack,body.v2 .groups,body.v2 .hist{background:rgba(255,255,255,.2)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 3px 10px rgba(180,100,130,.2)!important}
 body.v2 .slot{background:linear-gradient(transparent calc(100% - 10px),rgba(255,255,255,.95) calc(100% - 10px),rgba(255,255,255,.45) calc(100% - 6px),rgba(255,255,255,.75) calc(100% - 2px),transparent)!important}
@@ -447,7 +447,7 @@ function backTex(){const c=document.createElement('canvas');c.width=TW;c.height=
   return c.toDataURL('image/png')}
 
 /* ---------- Variant 2: fur inside glass cases on pink plush ---------- */
-const V2={fur:[[345,70,85],[272,45,84],[86,24,62],[36,48,92]],col:['#b84d74','#7556a8','#536b3e','#8f6c47']};
+const V2={fur:[[356,72,82],[255,8,64],[212,66,82],[48,88,80]],col:['#bf3049','#2e2a35','#2a5fae','#9a6e00']};
 function glassFurTex(hsl){const ins=5,m=g=>rr(g,TX+ins,TY+ins,TWW-ins*2,THH-ins*2,TR-ins);
   const [h,sa,l]=hsl,c=furCanvas(TW,TH,[{mask:m,hsl:[h,sa,l-6],dens:.7,len:[10,20],w:[1.4,2.6],a:[.35,.65],lv:26},{mask:m,hsl,nobase:1,dens:.9,len:[8,17],w:[.6,1.4],a:[.45,.9],lv:26},{mask:m,hsl,nobase:1,dens:.35,len:[9,18],w:[.4,.9],a:[.5,.9],lv:10,lift:9}]),g=c.getContext('2d');
   g.globalCompositeOperation='destination-in';rrPath(g,TX+ins,TY+ins,TWW-ins*2,THH-ins*2,TR-ins);g.fill();
