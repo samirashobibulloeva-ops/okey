@@ -252,6 +252,32 @@ body{color:var(--ink)!important;background:radial-gradient(ellipse 90% 60% at 50
  .dz-leaf{position:fixed;left:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 10px);width:40px;height:52px}
  .dz-flower{position:fixed;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 12px);width:44px;height:44px}
 }
+
+/* ===== VARIANT 2: fur in glass cases on pink plush ===== */
+body.v2{--ink:#7a3d58;--plum:#8a3f62;--mute:#a26b84;background:radial-gradient(ellipse 100% 70% at 50% 30%,rgba(255,240,246,.55),transparent 70%),var(--plush) repeat!important;background-size:auto,220px 220px!important}
+body.v2 .deco{display:none}
+body.v2 .clay,body.v2 .board,body.v2 .tb,body.v2 .sc,body.v2 .seat,body.v2 .me,body.v2 .meplate,body.v2 .b1,body.v2 .center{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.22))!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 2px 2px #fff,inset 0 -3px 8px rgba(255,255,255,.35),0 8px 18px rgba(170,90,120,.18)!important;color:var(--ink)!important}
+body.v2 .card{background:rgba(255,245,249,.92)!important;box-shadow:inset 0 0 0 1.5px #fff,0 20px 50px rgba(170,90,120,.3)!important}
+body.v2 .table{background:rgba(255,255,255,.14)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 3px 10px rgba(180,100,130,.18)!important}
+body.v2 .brand span{color:#e58aab!important;text-shadow:none}
+body.v2 .sc.on,body.v2 .seat.on,body.v2 .meplate.on,body.v2 .me.mine{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px #f6a9c3,0 0 18px rgba(255,160,195,.75)!important}
+body.v2 .psc,body.v2 .meplate b,body.v2 .pc,body.v2 .cap span,body.v2 .b2,body.v2 .menuBtn,body.v2 .seg button.on,body.v2 .cnt,body.v2 .tile em,body.v2 .toast,body.v2 .center::after{background:linear-gradient(rgba(255,214,228,.95),rgba(240,160,190,.95))!important;color:#fff!important;text-shadow:0 1px 1px rgba(160,60,100,.45);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 2px 2px rgba(255,255,255,.8),0 4px 10px rgba(180,90,120,.25)!important}
+body.v2 .seg,body.v2 .stats{background:rgba(255,255,255,.4)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)!important}
+body.v2 .av{background:var(--back2) center/136% 138% no-repeat!important;box-shadow:none!important;border-radius:28%;color:#fff;text-shadow:0 1px 2px rgba(160,60,100,.6),0 0 6px rgba(160,60,100,.35)}
+body.v2 .fan i{background:var(--back2) center/136% 138% no-repeat!important}
+body.v2 .pile{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),inset 0 0 12px rgba(255,255,255,.55),0 6px 14px rgba(170,90,120,.18)!important;border-radius:22px!important}
+body.v2 .pile.act{animation:glowp 2.6s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px #f6a9c3,0 0 20px rgba(255,160,195,.8)}}
+body.v2 .pile.drop,body.v2 .center.drop{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px #f6a9c3,0 0 24px rgba(255,160,195,.9)!important;background:rgba(255,255,255,.35)!important}
+body.v2 .deck::before,body.v2 .deck::after{background-image:var(--back2)!important}
+body.v2 .deck{color:#fff!important;text-shadow:0 1px 2px rgba(150,50,90,.7)!important}
+body.v2 .tile b{text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8)}
+body.v2 .tile i{background:var(--c)!important;box-shadow:0 0 0 2px rgba(255,255,255,.7)!important}
+body.v2 .tile.sel::before{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #f28db1)!important}
+body.v2 .rack,body.v2 .groups,body.v2 .hist{background:rgba(255,255,255,.2)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 3px 10px rgba(180,100,130,.2)!important}
+body.v2 .slot{background:linear-gradient(transparent calc(100% - 10px),rgba(255,255,255,.95) calc(100% - 10px),rgba(255,255,255,.45) calc(100% - 6px),rgba(255,255,255,.75) calc(100% - 2px),transparent)!important}
+body.v2 .slot.drop{background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.1) calc(100% - 10px),#fff calc(100% - 10px),rgba(255,255,255,.5) calc(100% - 6px),rgba(255,255,255,.8) calc(100% - 2px),transparent)!important}
+@media(orientation:landscape) and (max-height:560px){body.v2 .board,body.v2 .table{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -322,15 +348,15 @@ const TC=()=>TILES.clay;
 const AVC=['#2f7d6d','#8a4fb3','#c0573a','#3f6fb5'];
 const NAMES={ru:['Ты','Мехмет','Айше','Хасан'],tr:['Sen','Mehmet','Ayşe','Hasan'],en:['You','Mehmet','Ayşe','Hasan']};
 const T={
-en:{"style":"Tile texture","fur":"Fluffy","smooth":"Smooth","glass":"Glass","menu":"Menu","rulesT":"Rules","newGame": "New game", "yourDraw": "Your turn: drag a tile from the deck or from the left onto your rack", "yourDiscard": "Discard one tile to the right or finish the game", "botTurn": "{0} is playing…", "notYourTurn": "It's not your turn", "drawFirst": "Draw a tile first", "selectTile": "Pick a tile (tap it)", "badHand": "Not all tiles are in valid sets — mistakes are highlighted", "canWin": "Your hand wins! Drag the last tile to the centre", "won": "{0} finished the game", "youWon": "You won the round!", "drawGame": "The deck ran out — it's a draw", "pen": "Other players lose {0} pts", "withOkey": "Finished by discarding the okey — points ×2", "pairs": "Finished with pairs (çift) — points ×2", "next": "Next round", "over": "Game over! Winner: {0}", "arrRuns": "Runs", "arrPairs": "Pairs", "disc": "Discard", "fin": "Finish", "deck": "deck", "ind": "indicator", "okey": "okey", "take": "take", "discZone": "your discard", "finZone": "drop here to finish", "dragHint": "Drag the tile onto your rack — wherever you like", "rotate": "Rotate", "rotateHint": "Turn your phone sideways (turn on auto-rotate)", "hint": "Drag tiles around your rack. An empty slot separates sets. To draw, drag a tile from the deck or from the left to any slot. To discard, drag a tile into your square on the right or double-tap it. To finish, drag your last tile to the centre of the table. Tap a pile to see every discarded tile.", "close": "Got it", "histTitle": "Discards: {0}", "histNote": "The latest discard is on the right.", "histEmpty": "Nothing discarded yet.", "round": "Round {0}", "settings": "Settings", "diff": "Bot difficulty", "easy": "Easy", "mid": "Medium", "hard": "Hard", "felt": "Table colour", "sky": "Blue", "beige": "Beige", "blush": "Pink", "cream": "Cream", "speed": "Bot speed", "slow": "Slow", "normal": "Normal", "fast": "Fast", "sound": "Sound", "on": "On", "off": "Off", "lang": "Language", "stats": "Stats", "statsTxt": "Rounds: {0}, won: {1} · Games: {2}, wins: {3}", "tip": "Tip", "tipTake": "Tip: drag the tile from the left", "tipDeck": "Tip: draw from the deck", "tipDisc": "Tip: discard the highlighted tile", "tipWin": "You can finish! Drag the highlighted tile to the centre", "took": "{0} took the discarded tile", "tiles": "Tile colour", "pink": "Pink", "blue": "Blue", "burgundy": "Burgundy", "rules": "<h2>Okey rules</h2><ul><li>106 tiles: 4 colours, numbers 1–13 twice each, plus 2 false jokers ★.</li><li>The indicator sits in the centre. The okey (joker) is the tile of the same colour one higher (after 13 comes 1). It replaces any tile. A false joker ★ plays as the okey tile’s value.</li><li>Your turn: take a tile from the deck or the one the player on your left discarded, then discard one tile to the right.</li><li>Sets: a run of one colour in a row (3+ tiles, 12‑13‑1 is fine, 13‑1‑2 is not) or a group of one number in different colours (3–4 tiles).</li><li>To finish, arrange 14 tiles in sets (or 7 pairs) and drop the 15th in the centre.</li><li>Everyone starts with 20 points. A win: others −2. Finishing with the okey or pairs: ×2. The game goes on until someone reaches 0.</li></ul>"},
-ru:{style:'Текстура фишек',fur:'Пушистая',smooth:'Гладкая',glass:'Стекло',menu:'Меню',rulesT:'Правила',newGame:'Новая игра',yourDraw:'Твой ход: перетащи фишку из колоды или слева на подставку',yourDiscard:'Сбрось одну фишку вправо или закончи игру',botTurn:'{0} ходит…',notYourTurn:'Сейчас не твой ход',drawFirst:'Сначала возьми фишку',selectTile:'Выбери фишку (тапни по ней)',
+en:{"design":"Design","v1":"Option 1","v2":"Option 2","style":"Tile texture","fur":"Fluffy","smooth":"Smooth","glass":"Glass","menu":"Menu","rulesT":"Rules","newGame": "New game", "yourDraw": "Your turn: drag a tile from the deck or from the left onto your rack", "yourDiscard": "Discard one tile to the right or finish the game", "botTurn": "{0} is playing…", "notYourTurn": "It's not your turn", "drawFirst": "Draw a tile first", "selectTile": "Pick a tile (tap it)", "badHand": "Not all tiles are in valid sets — mistakes are highlighted", "canWin": "Your hand wins! Drag the last tile to the centre", "won": "{0} finished the game", "youWon": "You won the round!", "drawGame": "The deck ran out — it's a draw", "pen": "Other players lose {0} pts", "withOkey": "Finished by discarding the okey — points ×2", "pairs": "Finished with pairs (çift) — points ×2", "next": "Next round", "over": "Game over! Winner: {0}", "arrRuns": "Runs", "arrPairs": "Pairs", "disc": "Discard", "fin": "Finish", "deck": "deck", "ind": "indicator", "okey": "okey", "take": "take", "discZone": "your discard", "finZone": "drop here to finish", "dragHint": "Drag the tile onto your rack — wherever you like", "rotate": "Rotate", "rotateHint": "Turn your phone sideways (turn on auto-rotate)", "hint": "Drag tiles around your rack. An empty slot separates sets. To draw, drag a tile from the deck or from the left to any slot. To discard, drag a tile into your square on the right or double-tap it. To finish, drag your last tile to the centre of the table. Tap a pile to see every discarded tile.", "close": "Got it", "histTitle": "Discards: {0}", "histNote": "The latest discard is on the right.", "histEmpty": "Nothing discarded yet.", "round": "Round {0}", "settings": "Settings", "diff": "Bot difficulty", "easy": "Easy", "mid": "Medium", "hard": "Hard", "felt": "Table colour", "sky": "Blue", "beige": "Beige", "blush": "Pink", "cream": "Cream", "speed": "Bot speed", "slow": "Slow", "normal": "Normal", "fast": "Fast", "sound": "Sound", "on": "On", "off": "Off", "lang": "Language", "stats": "Stats", "statsTxt": "Rounds: {0}, won: {1} · Games: {2}, wins: {3}", "tip": "Tip", "tipTake": "Tip: drag the tile from the left", "tipDeck": "Tip: draw from the deck", "tipDisc": "Tip: discard the highlighted tile", "tipWin": "You can finish! Drag the highlighted tile to the centre", "took": "{0} took the discarded tile", "tiles": "Tile colour", "pink": "Pink", "blue": "Blue", "burgundy": "Burgundy", "rules": "<h2>Okey rules</h2><ul><li>106 tiles: 4 colours, numbers 1–13 twice each, plus 2 false jokers ★.</li><li>The indicator sits in the centre. The okey (joker) is the tile of the same colour one higher (after 13 comes 1). It replaces any tile. A false joker ★ plays as the okey tile’s value.</li><li>Your turn: take a tile from the deck or the one the player on your left discarded, then discard one tile to the right.</li><li>Sets: a run of one colour in a row (3+ tiles, 12‑13‑1 is fine, 13‑1‑2 is not) or a group of one number in different colours (3–4 tiles).</li><li>To finish, arrange 14 tiles in sets (or 7 pairs) and drop the 15th in the centre.</li><li>Everyone starts with 20 points. A win: others −2. Finishing with the okey or pairs: ×2. The game goes on until someone reaches 0.</li></ul>"},
+ru:{design:'Дизайн',v1:'Вариант 1',v2:'Вариант 2',style:'Текстура фишек',fur:'Пушистая',smooth:'Гладкая',glass:'Стекло',menu:'Меню',rulesT:'Правила',newGame:'Новая игра',yourDraw:'Твой ход: перетащи фишку из колоды или слева на подставку',yourDiscard:'Сбрось одну фишку вправо или закончи игру',botTurn:'{0} ходит…',notYourTurn:'Сейчас не твой ход',drawFirst:'Сначала возьми фишку',selectTile:'Выбери фишку (тапни по ней)',
 badHand:'Не все фишки в правильных комбинациях — ошибки подсвечены',canWin:'Рука выигрышная! Перетащи последнюю фишку в центр',
 won:'{0} закончил(а) игру',youWon:'Победа! Раунд твой',drawGame:'Колода закончилась — ничья',pen:'Остальные игроки теряют {0} очк.',withOkey:'Закончено сбросом окея — очки ×2',pairs:'Закончено парами (çift) — очки ×2',
 next:'Следующий раунд',over:'Игра окончена! Победитель: {0}',arrRuns:'Серии',arrPairs:'Пары',disc:'Сбросить',fin:'Закончить',deck:'колода',ind:'показатель',okey:'окей',take:'взять',discZone:'твой сброс',
 finZone:'отпусти здесь, чтобы закончить',dragHint:'Перетащи фишку на подставку — куда хочешь',rotate:'Повернуть',rotateHint:'Поверни телефон горизонтально (включи автоповорот)',hint:'Перетаскивай фишки по подставке. Пустая клетка разделяет комбинации. Чтобы взять фишку, перетащи её из колоды или слева на нужное место. Сбросить — перетащи фишку в свой квадрат справа или тапни по ней дважды. Закончить — перетащи последнюю фишку в центр стола. Тап по кучке — все сброшенные фишки.',close:'Понятно',histTitle:'Сброс: {0}',histNote:'Последняя сброшенная фишка — справа.',histEmpty:'Пока ничего не сбросили.',round:'Раунд {0}',
 settings:'Настройки',diff:'Сложность ботов',easy:'Лёгкая',mid:'Средняя',hard:'Сложная',felt:'Цвет стола',sky:'Голубой',beige:'Бежевый',blush:'Розовый',cream:'Молочный',speed:'Скорость ботов',slow:'Медленно',normal:'Обычно',fast:'Быстро',sound:'Звук',on:'Вкл',off:'Выкл',lang:'Язык',stats:'Статистика',statsTxt:'Раундов: {0}, выиграно: {1} · Игр: {2}, побед: {3}',tip:'Совет',tipTake:'Совет: перетащи фишку слева',tipDeck:'Совет: тяни из колоды',tipDisc:'Совет: сбрось подсвеченную фишку',tipWin:'Ты можешь закончить! Перетащи подсвеченную фишку в центр стола',took:'{0} забрал(а) фишку из сброса',tiles:'Цвет фишек',pink:'Розовый',blue:'Голубой',burgundy:'Бургунди',
 rules:'<h2>Правила Окей</h2><ul><li>106 фишек: 4 цвета, числа 1–13 по две штуки, плюс 2 ложных джокера ★.</li><li>Показатель лежит в центре. Окей (джокер) — фишка того же цвета на 1 больше (после 13 идёт 1). Он заменяет любую фишку. Ложный джокер ★ играет как обычная фишка окея.</li><li>Ход: возьми фишку из колоды или ту, что сбросил игрок слева, затем сбрось одну фишку вправо.</li><li>Комбинации: ряд одного цвета подряд (от 3 фишек, 12‑13‑1 можно, 13‑1‑2 нельзя) или группа одного числа разных цветов (3–4 фишки).</li><li>Чтобы закончить, разложи 14 фишек в комбинации (или 7 пар) и сбрось 15‑ю в центр.</li><li>У всех по 20 очков. Победа: остальные −2. Океем или парами: ×2. Игра идёт, пока у кого‑то не станет 0.</li></ul>'},
-tr:{style:'Taş dokusu',fur:'Tüylü',smooth:'Pürüzsüz',glass:'Cam',menu:'Menü',rulesT:'Kurallar',newGame:'Yeni oyun',yourDraw:'Sıra sende: ortadan ya da soldan taşı ıstakaya sürükle',yourDiscard:'Sağa bir taş at ya da oyunu bitir',botTurn:'{0} oynuyor…',notYourTurn:'Sıra sende değil',drawFirst:'Önce taş çek',selectTile:'Bir taş seç (dokun)',
+tr:{design:'Tasarım',v1:'Seçenek 1',v2:'Seçenek 2',style:'Taş dokusu',fur:'Tüylü',smooth:'Pürüzsüz',glass:'Cam',menu:'Menü',rulesT:'Kurallar',newGame:'Yeni oyun',yourDraw:'Sıra sende: ortadan ya da soldan taşı ıstakaya sürükle',yourDiscard:'Sağa bir taş at ya da oyunu bitir',botTurn:'{0} oynuyor…',notYourTurn:'Sıra sende değil',drawFirst:'Önce taş çek',selectTile:'Bir taş seç (dokun)',
 badHand:'Tüm taşlar geçerli perlerde değil — hatalar işaretlendi',canWin:'Elin bitiyor! «Seri diz»e bas, sonra tekrar «Bitir»',
 won:'{0} oyunu bitirdi',youWon:'Kazandın! El senin',drawGame:'Taşlar bitti — berabere',pen:'Diğer oyuncular {0} puan kaybeder',withOkey:'Okey atarak bitti — puan ×2',pairs:'Çiftten bitti — puan ×2',
 next:'Sonraki el',over:'Oyun bitti! Kazanan: {0}',arrRuns:'Seri diz',arrPairs:'Çift diz',disc:'At',fin:'Bitir',deck:'deste',ind:'gösterge',okey:'okey',take:'al',discZone:'senin atığın',
@@ -338,7 +364,7 @@ finZone:'bitirmek için buraya bırak',dragHint:'Taşı ıstakada istediğin yer
 settings:'Ayarlar',diff:'Bot zorluğu',easy:'Kolay',mid:'Orta',hard:'Zor',felt:'Masa rengi',sky:'Mavi',beige:'Bej',blush:'Pembe',cream:'Krem',speed:'Bot hızı',slow:'Yavaş',normal:'Normal',fast:'Hızlı',sound:'Ses',on:'Açık',off:'Kapalı',lang:'Dil',stats:'İstatistik',statsTxt:'El: {0}, kazanılan: {1} · Oyun: {2}, galibiyet: {3}',tip:'İpucu',tipTake:'İpucu: soldaki taşı sürükle',tipDeck:'İpucu: desteden çek',tipDisc:'İpucu: işaretli taşı at',tipWin:'Bitirebilirsin! İşaretli taşı masanın ortasına sürükle',took:'{0} atılan taşı aldı',tiles:'Taş rengi',pink:'Pembe',blue:'Mavi',burgundy:'Bordo',
 rules:'<h2>Okey kuralları</h2><ul><li>106 taş: 4 renk, 1–13 arası ikişer adet, artı 2 sahte okey ★.</li><li>Gösterge ortadadır. Okey, aynı renkte bir büyük taştır (13’ten sonra 1). Her taşın yerine geçer. Sahte okey ★ okey taşının yerine oynar.</li><li>Sıra: desteden ya da soldaki oyuncunun attığı taşı al, sonra sağa bir taş at.</li><li>Perler: aynı renkte sıralı taşlar (en az 3, 12‑13‑1 olur, 13‑1‑2 olmaz) ya da aynı sayının farklı renkleri (3–4 taş).</li><li>Bitirmek için 14 taşı perlere (ya da 7 çifte) diz ve 15. taşı ortaya at.</li><li>Herkes 20 puanla başlar. Biten el: diğerleri −2. Okeyle ya da çiftle: ×2. Biri 0’a inince oyun biter.</li></ul>'}};
 let lang='ru';try{lang=localStorage.getItem('okk-lang')||'ru'}catch(e){}if(!['ru','tr','en'].includes(lang))lang='ru';
-const CFG={diff:'mid',felt:'beige',tiles:'pink',style:'fur',speed:'normal',sound:true},ST={rounds:0,rwins:0,games:0,wins:0};
+const CFG={design:'1',diff:'mid',felt:'beige',tiles:'pink',style:'fur',speed:'normal',sound:true},ST={rounds:0,rwins:0,games:0,wins:0};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('okk-cfg')||'{}'));Object.assign(ST,JSON.parse(localStorage.getItem('okk-st')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('okk-cfg',JSON.stringify(CFG));localStorage.setItem('okk-st',JSON.stringify(ST));localStorage.setItem('okk-lang',lang)}catch(e){}};
 const SPD=()=>({slow:1.7,normal:1.2,fast:.5}[CFG.speed]||1.2);
@@ -355,7 +381,7 @@ const $=id=>document.getElementById(id);
 const nm=p=>NAMES[lang][p];
 /* ---------- plush fur textures (canvas) ---------- */
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
-function fur(W,H,layers){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.lineCap='round';
+function furCanvas(W,H,layers){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.lineCap='round';
   for(const L of layers){const m=document.createElement('canvas');m.width=W;m.height=H;const mg=m.getContext('2d');mg.fillStyle='#000';L.mask(mg);
     const md=mg.getImageData(0,0,W,H).data,inside=(x,y)=>{x|=0;y|=0;return x>=0&&y>=0&&x<W&&y<H&&md[(y*W+x)*4+3]>100};
     let x0=W,y0=H,x1=0,y1=0,area=0;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(md[(y*W+x)*4+3]>100){area+=4;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -369,7 +395,8 @@ function fur(W,H,layers){const c=document.createElement('canvas');c.width=W;c.he
       g.strokeStyle=`hsla(${hu+(Math.random()-.5)*8},${sa}%,${l}%,${a0+Math.random()*(a1-a0)})`;g.lineWidth=w0+Math.random()*(w1-w0);
       const ex=x+Math.cos(a)*len,ey=y+Math.sin(a)*len,bend=(Math.random()-.5)*len*.5;
       g.beginPath();g.moveTo(x,y);g.quadraticCurveTo((x+ex)/2-Math.sin(a)*bend,(y+ey)/2+Math.cos(a)*bend,ex,ey);g.stroke()}}
-  return c.toDataURL('image/png')}
+  return c}
+const fur=(W,H,L)=>furCanvas(W,H,L).toDataURL('image/png');
 const setVar=(k,url)=>document.documentElement.style.setProperty(k,`url(${url})`);
 function tileTex(hsl){const W=170,H=240,m=g=>rr(g,22.5,27.8,125,174,30);return fur(W,H,[
   {mask:m,hsl,shadow:9,dens:.55,len:[7,15],w:[1.2,2.2],a:[.25,.5],lv:12},
@@ -418,6 +445,29 @@ function backTex(){const c=document.createElement('canvas');c.width=TW;c.height=
   g.save();heart();const gr=g.createLinearGradient(0,cy-24*s,0,cy+22*s);gr.addColorStop(0,'#fbe6f0');gr.addColorStop(1,'#e7b6cc');g.fillStyle=gr;g.shadowColor='rgba(150,90,120,.35)';g.shadowBlur=4;g.shadowOffsetY=2;g.fill();g.restore();
   g.save();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(cx-11*s,cy-12*s,5,3,-.6,0,7);g.fill();g.restore();
   return c.toDataURL('image/png')}
+
+/* ---------- Variant 2: fur inside glass cases on pink plush ---------- */
+const V2={fur:[[345,70,85],[272,45,84],[86,24,62],[36,48,92]],col:['#b84d74','#7556a8','#536b3e','#8f6c47']};
+function glassFurTex(hsl){const ins=5,m=g=>rr(g,TX+ins,TY+ins,TWW-ins*2,THH-ins*2,TR-ins);
+  const [h,sa,l]=hsl,c=furCanvas(TW,TH,[{mask:m,hsl:[h,sa,l-6],dens:.7,len:[10,20],w:[1.4,2.6],a:[.35,.65],lv:26},{mask:m,hsl,nobase:1,dens:.9,len:[8,17],w:[.6,1.4],a:[.45,.9],lv:26},{mask:m,hsl,nobase:1,dens:.35,len:[9,18],w:[.4,.9],a:[.5,.9],lv:10,lift:9}]),g=c.getContext('2d');
+  g.globalCompositeOperation='destination-in';rrPath(g,TX+ins,TY+ins,TWW-ins*2,THH-ins*2,TR-ins);g.fill();
+  g.globalCompositeOperation='destination-over';g.save();g.shadowColor='rgba(170,90,120,.32)';g.shadowBlur=12;g.shadowOffsetY=7;g.fillStyle='rgba(255,255,255,.35)';rrPath(g,TX,TY,TWW,THH,TR);g.fill();g.restore();
+  g.globalCompositeOperation='source-over';
+  innerShadow(g,'rgba(255,255,255,.85)',6,0,2);
+  g.save();rrPath(g,TX+ins,TY+ins,TWW-ins*2,THH-ins*2,TR-ins);g.lineWidth=1.4;g.strokeStyle='rgba(150,100,125,.35)';g.stroke();g.restore();
+  g.save();rrPath(g,TX+1.2,TY+1.2,TWW-2.4,THH-2.4,TR-1);g.lineWidth=2.4;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.restore();
+  g.save();rrPath(g,TX,TY,TWW,THH,TR);g.clip();g.lineCap='round';
+  g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=4;g.beginPath();g.moveTo(TX+TWW-44,TY+11);g.quadraticCurveTo(TX+TWW-12,TY+12,TX+TWW-11,TY+44);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=3;g.beginPath();g.moveTo(TX+TWW-9,TY+60);g.lineTo(TX+TWW-9,TY+THH-50);g.stroke();
+  const gr=g.createLinearGradient(0,TY,0,TY+THH);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(.35,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(255,255,255,.12)');g.fillStyle=gr;g.fillRect(0,0,TW,TH);
+  g.restore();return c.toDataURL('image/png')}
+function plushTex(){const N=220,c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d');g.fillStyle='#f1c8d7';g.fillRect(0,0,N,N);g.lineCap='round';
+  for(let i=0;i<9000;i++){const x=Math.random()*N,y=Math.random()*N,a=Math.random()*6.3,l=2+Math.random()*4,L=78+Math.random()*16;
+    g.strokeStyle=`hsla(${335+Math.random()*12},55%,${L}%,${.18+Math.random()*.3})`;g.lineWidth=.6+Math.random()*.8;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+  return c.toDataURL('image/png')}
+let v2made=false;
+function makeV2(){if(v2made)return;v2made=true;V2.fur.forEach((h,i)=>setVar('--furc'+i,glassFurTex(h)));setVar('--back2',glassFurTex([340,62,82]));setVar('--plush',plushTex())}
+function applyDesign(){const v2=CFG.design==='2';document.body.classList.toggle('v2',v2);if(v2)makeV2()}
 function makeTextures(){const tc=TC();[0,1].forEach(i=>setVar('--fur'+i,smoothTex([tc.hsl[0]+i*2,tc.hsl[1],tc.hsl[2]-i*.6])));setVar('--back',backTex())}
 function makeAvatars(){}
 let S=null,uid=1,cache=new Map();
@@ -575,8 +625,8 @@ function showModal(h){$('card').innerHTML=h;$('ov').classList.add('show')}
 function hideModal(){$('ov').classList.remove('show')}
 
 /* ---------- render ---------- */
-function tileHTML(x,cls=''){const e=eff(x),col=TC().col[x.fake?1:e.c];
-  return `<div class="tile ${cls}" data-id="${x.id}" style="--c:${col};--fur:var(--fur${x.id%2})">${x.fake?'<b class="star">★</b>':`<b>${x.n}</b><i></i>`}${isWild(x)?'<em>OK</em>':''}</div>`}
+function tileHTML(x,cls=''){const e=eff(x),v2=CFG.design==='2',col=v2?V2.col[e.c]:TC().col[x.fake?1:e.c],fv=v2?'c'+e.c:x.id%2;
+  return `<div class="tile ${cls}" data-id="${x.id}" style="--c:${col};--fur:var(--fur${fv})">${x.fake?'<b class="star">★</b>':`<b>${x.n}</b><i></i>`}${isWild(x)?'<em>OK</em>':''}</div>`}
 function setStatus(s){$('status').textContent=s;$('status').classList.toggle('mine',!S.over&&S.turn===0)}
 function render(){
   $('scores').innerHTML=[0,1,2,3].map(p=>`<div class="sc ${S.turn===p&&!S.over?'on':''}"><span class="dot" style="background:${AVC[p]}"></span><span>${nm(p)}</span><b>${S.scores[p]}</b></div>`).join('');
@@ -640,6 +690,7 @@ $('rotBtn').onclick=async()=>{try{const el=document.documentElement;if(!document
   setTimeout(()=>{if(!(screen.orientation&&String(screen.orientation.type).startsWith('landscape'))&&innerWidth<innerHeight)toast(t('rotateHint'))},400)};
 function openSettings(){const seg=(k,opts)=>`<div class="seg" data-k="${k}">${opts.map(([v,l])=>`<button class="${String(k==='lang'?lang:CFG[k])===String(v)?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>`;
   showModal(`<h2>${t('settings')}</h2>
+  <span class="lab">${t('design')}</span>${seg('design',[['1',t('v1')],['2',t('v2')]])}
   <span class="lab">${t('diff')}</span>${seg('diff',[['easy',t('easy')],['mid',t('mid')],['hard',t('hard')]])}
   <span class="lab">${t('speed')}</span>${seg('speed',[['slow',t('slow')],['normal',t('normal')],['fast',t('fast')]])}
   <span class="lab">${t('sound')}</span>${seg('sound',[[true,t('on')],[false,t('off')]])}
@@ -649,13 +700,13 @@ function openSettings(){const seg=(k,opts)=>`<div class="seg" data-k="${k}">${op
   $('mClose').onclick=closeM;
   $('card').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k,v=b.dataset.v;
     if(k==='lang')setLang(v);else CFG[k]=k==='sound'?v==='true':v;
-    document.body.dataset.felt=CFG.felt;save();if(k==='tiles'||k==='style'){makeTextures();render()}if(k==='sound'&&CFG.sound)snd('tile');openSettings()})}
+    document.body.dataset.felt=CFG.felt;save();if(k==='design'){applyDesign();render()}if(k==='sound'&&CFG.sound)snd('tile');openSettings()})}
 $('setBtn').onclick=openSettings;
 $('menuBtn').onclick=()=>{showModal(`<h2>${t('menu')}</h2><div class="mlist">
   <button class="b1" id="mNew">${t('newGame')}</button><button class="b1" id="mSet">${t('settings')}</button><button class="b1" id="mRules">${t('rulesT')}</button></div>
   <div class="row"><button class="b2" id="mClose">${t('close')}</button></div>`);
   $('mClose').onclick=closeM;$('mNew').onclick=()=>{hideModal();newGame()};$('mSet').onclick=openSettings;$('mRules').onclick=()=>$('rulesBtn').onclick()};
-document.body.dataset.felt=CFG.felt;
+document.body.dataset.felt=CFG.felt;applyDesign();
 $('ov').onclick=e=>{if(e.target.id==='ov'&&!S.over)hideModal()};
 function setLang(l){lang=l;save();texts();makeAvatars();render();
   if(!S.over)setStatus(S.turn===0?(hand(0).length>=15?t('yourDiscard'):t('yourDraw')):t('botTurn',nm(S.turn)))}
