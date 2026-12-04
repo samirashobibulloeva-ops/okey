@@ -336,6 +336,25 @@ body.v6 .rack,body.v6 .groups,body.v6 .hist{background:radial-gradient(120% 120%
 body.v6 .slot{background:linear-gradient(transparent calc(100% - 10px),#fff1c8 calc(100% - 10px),#e2b55e calc(100% - 7px),#a97a2c calc(100% - 3px),#f2d590 calc(100% - 1px),transparent)!important}
 body.v6 .slot.drop{background:linear-gradient(rgba(240,210,140,.3),rgba(240,210,140,.08) calc(100% - 10px),#fff1c8 calc(100% - 10px),#e2b55e calc(100% - 7px),#a97a2c calc(100% - 3px),#f2d590 calc(100% - 1px),transparent)!important}
 @media(orientation:landscape) and (max-height:560px){body.v6{background:radial-gradient(120% 90% at 50% 25%,#fbf6ef,#f1e8dc 55%,#e6dacb)!important}body.v6 .board,body.v6 .table{background:none!important;box-shadow:none!important}}
+
+/* ===== VARIANT 7 (shown as "Вариант 5"): neutral plush, fluffy numbers, bow, quilted back ===== */
+body.v7{--ink:#6b625b;--plum:#5e5650;--mute:#9b928a}
+body.v7 .d5{display:none}
+body.v7 .brand span{color:#b8a48e!important}
+body.v7 .sc.on,body.v7 .seat.on,body.v7 .meplate.on,body.v7 .me.mine{box-shadow:inset 0 2px 3px #fff,0 0 0 3px #d9cbb8,0 0 16px rgba(200,180,150,.6),0 10px 22px rgba(130,110,90,.2)!important}
+body.v7 .seg button.on{box-shadow:inset 0 2px 2px #fff,inset 0 -4px 7px rgba(150,130,110,.28),0 0 0 2px #d9cbb8!important}
+body.v7 .pile.act{animation:glow7 2.6s ease-in-out infinite}
+@keyframes glow7{50%{box-shadow:inset 0 3px 8px rgba(150,130,110,.3),0 0 0 3px #d9cbb8,0 0 18px rgba(200,180,150,.7)}}
+body.v7 .pile.drop,body.v7 .center.drop{box-shadow:inset 0 3px 8px rgba(150,130,110,.3),0 0 0 3px #d9cbb8,0 0 22px rgba(200,180,150,.8)!important}
+body.v7 .slot.drop{background:linear-gradient(rgba(217,203,184,.4),rgba(217,203,184,.1) calc(100% - 11px),#fffaf3 calc(100% - 11px),#ebe2d6 calc(100% - 5px),#d4c8b9 calc(100% - 1px),transparent)!important}
+body.v7 .fan i{background:var(--back7) center/136% 138% no-repeat!important}
+body.v7 .deck::before,body.v7 .deck::after{background-image:var(--back7)!important}
+body.v7 .deck{color:#6b625b!important;text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.9)!important;align-items:center;padding:0}
+body.v7 .tile{padding-top:calc(var(--th)*.3)}
+body.v7 .tile b{font-size:calc(var(--tw)*.78);letter-spacing:-.04em;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.5),transparent 60%),var(--nf) 0 0/48px;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 1.2px var(--c),0 0 2.5px var(--c),0 2px 3px rgba(90,70,50,.28)}
+body.v7 .tile b.star{background:none;color:var(--c);text-shadow:none}
+body.v7 .tile i{display:none}
+body.v7 .tile.sel::before{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #c9b59c)!important}
 </style>
 </head>
 <body>
@@ -552,7 +571,24 @@ function makeV5(){if(v5made)return;v5made=true;const m=g=>rr(g,TX,TY,TWW,THH,TR)
   setVar('--back5',fur(TW,TH,[...creamFurLayers(m,[38,34,93],9),{mask:bowMask(TX+TWW/2,TY+THH/2,1.6),hsl:[350,72,86],shadow:3,dens:2.4,len:[2,5],lv:8}]));
   setVar('--av5',fur(120,120,creamFurLayers(g=>{g.beginPath();g.arc(60,60,48,0,7);g.fill()},[40,36,95],6)));
   setVar('--plushc',plushCream())}
-function applyDesign(){if(!['1','2','5','6'].includes(CFG.design))CFG.design='1';const d=CFG.design;['2','5','6'].forEach(k=>document.body.classList.toggle('v'+k,d===k));if(d==='2')makeV2();if(d==='5')makeV5();if(d==='6')makeV6()}
+
+/* ---------- Variant 7 (shown as "Вариант 5"): neutral plush tiles with fluffy numbers, bow, quilted back ---------- */
+const V7={col:['#b97568','#5f5853','#7f95ad','#d4ad62'],nf:[[10,42,68],[25,7,42],[210,22,64],[40,62,72]]};let v7made=false;
+function furSwatch(hsl){const N=96,c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d'),[h,sa,l]=hsl;g.fillStyle=`hsl(${h},${sa}%,${l}%)`;g.fillRect(0,0,N,N);g.lineCap='round';
+  for(let i=0;i<4200;i++){const x=Math.random()*N,y=Math.random()*N,a=Math.random()*6.3,len=2+Math.random()*5,L=l+(Math.random()-.5)*22;
+    g.strokeStyle=`hsla(${h},${sa}%,${Math.max(5,Math.min(97,L))}%,${.35+Math.random()*.5})`;g.lineWidth=.6+Math.random()*.9;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*len,y+Math.sin(a)*len);g.stroke()}
+  return c.toDataURL('image/png')}
+function quiltBack(hsl){const m=g=>rr(g,TX,TY,TWW,THH,TR),c=furCanvas(TW,TH,creamFurLayers(m,hsl,9)),g=c.getContext('2d');
+  g.save();rrPath(g,TX+6,TY+6,TWW-12,THH-12,TR-6);g.clip();const step=42,pts=[];
+  for(let k=-8;k<12;k++){const off=k*step;
+    [[TX+off,TY,TX+off+THH,TY+THH],[TX+off+THH,TY,TX+off,TY+THH]].forEach(([x0,y0,x1,y1])=>{g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.beginPath();g.moveTo(x0+1.2,y0+1.2);g.lineTo(x1+1.2,y1+1.2);g.stroke();g.strokeStyle='rgba(120,95,70,.2)';g.lineWidth=2.6;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()})}
+  for(let i=-6;i<12;i++)for(let j=-6;j<12;j++){const x=TX+i*step/2*2+((j%2+2)%2)*step/2,y=TY+j*step/2;if(x>TX+4&&x<TX+TWW-4&&y>TY+4&&y<TY+THH-4){const gr=g.createRadialGradient(x-1,y-1,.5,x,y,4.5);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,`hsla(${hsl[0]},${hsl[1]}%,${hsl[2]-7}%,1)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}}
+  g.restore();return c.toDataURL('image/png')}
+function bowMask7(cx,cy,k){return g=>{g.beginPath();g.ellipse(cx-12*k,cy-2*k,12*k,8.5*k,-.35,0,7);g.fill();g.beginPath();g.ellipse(cx+12*k,cy-2*k,12*k,8.5*k,.35,0,7);g.fill();g.beginPath();g.ellipse(cx-7*k,cy+10*k,4.5*k,9*k,.45,0,7);g.fill();g.beginPath();g.ellipse(cx+7*k,cy+10*k,4.5*k,9*k,-.45,0,7);g.fill();g.beginPath();g.arc(cx,cy,5.5*k,0,7);g.fill()}}
+function makeV7(){if(v7made)return;v7made=true;const m=g=>rr(g,TX,TY,TWW,THH,TR);
+  [0,1].forEach(i=>setVar('--f7t'+i,fur(TW,TH,[...creamFurLayers(m,[38+i*3,32,93-i*.6],9),{mask:bowMask7(TX+36,TY+32,1.3),hsl:[30,22,84],shadow:4,dens:2.6,len:[2.5,6],lv:12}])));
+  V7.nf.forEach((h,i)=>setVar('--nf'+i,furSwatch(h)));setVar('--back7',quiltBack([34,24,86]))}
+function applyDesign(){if(!['1','2','5','6','7'].includes(CFG.design))CFG.design='1';const d=CFG.design;['2','6','7'].forEach(k=>document.body.classList.toggle('v'+k,d===k));document.body.classList.toggle('v5',d==='5'||d==='7');if(d==='7'){makeV5();makeV7()}if(d==='2')makeV2();if(d==='5')makeV5();if(d==='6')makeV6()}
 function makeTextures(){const tc=TC();[0,1].forEach(i=>setVar('--fur'+i,smoothTex([tc.hsl[0]+i*2,tc.hsl[1],tc.hsl[2]-i*.6])));setVar('--back',backTex())}
 function makeAvatars(){}
 let S=null,uid=1,cache=new Map();
@@ -710,8 +746,8 @@ function showModal(h){$('card').innerHTML=h;$('ov').classList.add('show')}
 function hideModal(){$('ov').classList.remove('show')}
 
 /* ---------- render ---------- */
-function tileHTML(x,cls=''){const e=eff(x),d=CFG.design,v2=d==='2',v5=d==='5',v6=d==='6',col=v2?V2.col[e.c]:v5?V5.col[e.c]:v6?V6.col[e.c]:TC().col[x.fake?1:e.c],fv=v2?'c'+e.c:x.id%2,fvar=v5?`--cf${x.id%2}`:v6?`--iv${x.id%2}`:`--fur${fv}`;
-  return `<div class="tile ${cls}" data-id="${x.id}" style="--c:${col};--fur:var(${fvar})">${x.fake?'<b class="star">★</b>':`<b>${x.n}</b><i></i>`}${isWild(x)?'<em>OK</em>':''}</div>`}
+function tileHTML(x,cls=''){const e=eff(x),d=CFG.design,v2=d==='2',v5=d==='5',v6=d==='6',v7=d==='7',col=v7?V7.col[e.c]:v2?V2.col[e.c]:v5?V5.col[e.c]:v6?V6.col[e.c]:TC().col[x.fake?1:e.c],fv=v2?'c'+e.c:x.id%2,fvar=v7?`--f7t${x.id%2}`:v5?`--cf${x.id%2}`:v6?`--iv${x.id%2}`:`--fur${fv}`;
+  return `<div class="tile ${cls}" data-id="${x.id}" style="--c:${col};--fur:var(${fvar});--nf:var(--nf${e.c})">${x.fake?'<b class="star">★</b>':`<b>${x.n}</b><i></i>`}${isWild(x)?'<em>OK</em>':''}</div>`}
 function setStatus(s){$('status').textContent=s;$('status').classList.toggle('mine',!S.over&&S.turn===0)}
 function render(){
   $('scores').innerHTML=[0,1,2,3].map(p=>`<div class="sc ${S.turn===p&&!S.over?'on':''}"><span class="dot" style="background:${AVC[p]}"></span><span>${nm(p)}</span><b>${S.scores[p]}</b></div>`).join('');
@@ -775,7 +811,7 @@ $('rotBtn').onclick=async()=>{try{const el=document.documentElement;if(!document
   setTimeout(()=>{if(!(screen.orientation&&String(screen.orientation.type).startsWith('landscape'))&&innerWidth<innerHeight)toast(t('rotateHint'))},400)};
 function openSettings(){const seg=(k,opts)=>`<div class="seg" data-k="${k}">${opts.map(([v,l])=>`<button class="${String(k==='lang'?lang:CFG[k])===String(v)?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>`;
   showModal(`<h2>${t('settings')}</h2>
-  <span class="lab">${t('design')}</span>${seg('design',[['1',t('v1')],['2',t('v2')],['5',t('v3')],['6',t('v4')]])}
+  <span class="lab">${t('design')}</span>${seg('design',[['1',t('v1')],['2',t('v2')],['5',t('v3')],['6',t('v4')],['7',t('v5')]])}
   <span class="lab">${t('diff')}</span>${seg('diff',[['easy',t('easy')],['mid',t('mid')],['hard',t('hard')]])}
   <span class="lab">${t('speed')}</span>${seg('speed',[['slow',t('slow')],['normal',t('normal')],['fast',t('fast')]])}
   <span class="lab">${t('sound')}</span>${seg('sound',[[true,t('on')],[false,t('off')]])}
