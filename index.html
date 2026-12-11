@@ -369,6 +369,18 @@ body.noscore .scores,body.noscore .psc,body.noscore .meplate b,body.noscore .pen
 .mode{display:grid;gap:10px;margin-top:14px}.mode button{flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 16px;text-align:left}.mode small{font-weight:400;font-size:13px;opacity:.8}
 html,body{overscroll-behavior:none}
 @media(orientation:landscape) and (max-height:560px){html,body{height:100%;overflow:hidden}body{position:fixed;inset:0;width:100%;touch-action:none}}
+
+/* ===== landscape phone polish: bigger tiles, "You" plate beside the rack, softer rack edge ===== */
+@media(orientation:landscape) and (max-height:560px){
+ :root{--tw:min(calc((100vw - var(--sl) - var(--sr) - 160px)/16.4),calc((47dvh - 40px)/2.8),54px)}
+ .rack{grid-template-columns:repeat(15,calc(var(--tw)*1.09))!important;padding:8px 8px 2px!important}
+ .meplate{writing-mode:vertical-rl;left:calc(50% - (var(--tw)*16.35 + 16px)/2 - 10px)!important;bottom:calc(var(--sb) + var(--th) + 26px)!important;transform:translate(-100%,50%) rotate(180deg)!important;padding:10px 5px!important;gap:8px!important}
+ .meplate b{writing-mode:horizontal-tb;transform:rotate(90deg);min-width:26px!important;height:30px!important}
+ .dz-leaf,.dz-flower,.dz5-b{display:none!important}
+ .me{max-width:46%!important;font-size:12px!important}
+ body.v2 .rack{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 3px 10px rgba(180,100,130,.15)!important}
+ body.v5 .rack,body.v6 .rack{box-shadow:inset 0 4px 10px rgba(150,120,85,.22),inset 0 -1px 1px rgba(255,255,255,.8)!important}
+}
 </style>
 </head>
 <body>
